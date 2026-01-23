@@ -1,5 +1,13 @@
 import java.lang.StringBuilder;
 
+/**
+ * Creature class that stores its name, date of birth and health
+ * along with some simple methods like
+ * taking damage and healing
+ *
+ * @author Giant
+ * @version 1.0
+ */
 public class Creature
 {
     private final String name;
@@ -7,10 +15,24 @@ public class Creature
     private int health;
 
     private static final int DEAD_HEALTH = 0;
+    private static final int MIN_HEALTH = 1;
+    private static final int MAX_HEALTH = 100;
+
+    private static final int MIN_DAMAGE_AMOUNT = 0;
+    private static final int MIN_HEAL_AMOUNT = 0;
+
     private static final int CURRENT_YEAR = 2026;
     private static final int CURRENT_MONTH = 1;
     private static final int CURRENT_DAY = 22;
 
+    /**
+     * Constructor that validates the params
+     * and instantiate the Creature object
+     *
+     * @param name name of the Creature
+     * @param dateOfBirth date of birth of the Creature
+     * @param health health of the Creature
+     */
     public Creature(final String name,
                     final Date dateOfBirth,
                     final int health)
@@ -24,7 +46,13 @@ public class Creature
         this.health = health;
     }
 
-    private void validateName(final String name)
+    /*
+     * Validate the name of the Creature
+     *
+     * @param name name to be validated
+     * @throws IllegalArgumentException if the name is null or empty
+     */
+    private static void validateName(final String name)
     {
         if(name == null || name.isEmpty())
         {
@@ -32,7 +60,13 @@ public class Creature
         }
     }
 
-    private void validateDateOfBirth(final Date dateOfBirth) {
+    /*
+     * Validate the date of birth of the Creature
+     *
+     * @param dateOfBirth date of birth to be validated
+     * @throws IllegalArgumentException if the date is in the future
+     */
+    private static void validateDateOfBirth(final Date dateOfBirth) {
         if (dateOfBirth.getYear() > CURRENT_YEAR) {
             throw new IllegalArgumentException(
                     "Invalid year: " + dateOfBirth.getYear()
@@ -55,70 +89,88 @@ public class Creature
         }
     }
 
-
-    private void validateHealth(final int health) {
-        if (health < 1 || health > 100) {
+    /*
+     * Validates the health of the creature
+     *
+     * @param health health to be validated
+     * @throws IllegalArgumentException if the health is
+     * out of the range of min and max health
+     */
+    private static void validateHealth(final int health) {
+        if (health < MIN_HEALTH || health > MAX_HEALTH) {
             throw new IllegalArgumentException("Invalid health: " + health);
         }
     }
 
+    /**
+     * Checks whether this Creature is alive.
+     *
+     * @return true if the Creature is alive, false otherwise
+     */
     public boolean isAlive()
     {
         return health > DEAD_HEALTH;
     }
 
+    /**
+     * Take the amount of damage by other Creature
+     *
+     * @param damage damage taken
+     * @throws DamageException if the damage taken is below MIN_DAMAGE_AMOUNT
+     */
     public void takeDamage(final int damage)
     {
-        if(damage < 0)
+        if(damage < MIN_DAMAGE_AMOUNT)
         {
             throw new DamageException("Invalid damage taken: " + damage);
         }
 
         health -= damage;
 
-        if(health < 0)
+        if(health < DEAD_HEALTH)
         {
-            health = 0;
+            health = DEAD_HEALTH;
         }
     }
 
+    /**
+     * Heal with the healAmount
+     *
+     * @param healAmount heal amount for the Creature
+     * @throws HealingException if the heal amount is below MIN_HEAL_AMOUNT
+     */
     public void heal(final int healAmount)
     {
-        if(healAmount < 0)
+        if(healAmount < MIN_HEAL_AMOUNT)
         {
             throw new HealingException("Invalid healing amount: " + healAmount);
         }
 
         health += healAmount;
 
-        if(health > 100)
+        if(health > MAX_HEALTH)
         {
-            health = 100;
+            health = MAX_HEALTH;
         }
     }
 
+    /**
+     * Get the age in years for the Creature
+     * @return age in years
+     */
     public int getAgeYears()
     {
         return CURRENT_YEAR - dateOfBirth.getYear();
     }
 
-    public String getDetails()
+    /**
+     * Prints the name, date of birth, age in years and health of the Creature
+     */
+    public void getDetails()
     {
-        StringBuilder sb = new StringBuilder();
-
-        sb.append("Creature's name: ").append(name).append("\n");
-        sb.append("Date of birth: ").append(dateOfBirth.getYYYYMMDD()).append("\n");
-        sb.append("Age in years: ").append(getAgeYears()).append("\n");
-        sb.append("Health: ").append(health);
-
-        return sb.toString();
-    }
-
-
-    public static void main(final String args[])
-    {
-        Creature test = new Creature("test", new Date(2016, 5, 24), 20);
-
-        IO.println(test.getDetails());
+        System.out.println("Creature's name: " + name);
+        System.out.println("Date of birth: " + dateOfBirth.getYYYYMMDD());
+        System.out.println("Age in years: " + getAgeYears());
+        System.out.println("Health: " + health);
     }
 }
