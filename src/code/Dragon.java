@@ -1,3 +1,5 @@
+import java.io.IOException;
+
 public class Dragon extends Creature
 {
     private int firePower;
@@ -30,7 +32,7 @@ public class Dragon extends Creature
         this.firePower = firePower;
     }
 
-    /**
+    /*
      * Validates the firepower of the Dragon
      *
      * @param firePower firepower to be validated
@@ -63,7 +65,7 @@ public class Dragon extends Creature
      * @param target the Creature receiving the fire damage
      * @throws LowFirePowerException if this Dragon's firepower falls below MIN_FIRE_POWER after attacking
      */
-    public void breatheFire(Creature target)
+    public void breatheFire(final Creature target) throws LowFirePowerException
     {
         firePower -= BREATHE_FIRE_FIRE_POWER_SPENT;
 
@@ -75,7 +77,19 @@ public class Dragon extends Creature
         }
     }
 
-    public void restoreFirePower(int amount)
+    /**
+     * Performs a Dragon attack on a creature
+     *
+     * @param target other creature to be attacked
+     * @throws IOException if attack fails
+     */
+    @Override
+    public void doAttack(final Creature target) throws IOException
+    {
+        this.breatheFire(target);
+    }
+
+    public void restoreFirePower(final int amount)
     {
         firePower += amount;
 

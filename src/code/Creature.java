@@ -1,12 +1,14 @@
-import java.lang.StringBuilder;
+import java.io.IOException;
 
 /**
  * Creature class that stores its name, date of birth and health
  * along with some simple methods like
  * taking damage and healing
  *
- * @author Giant
- * @version 1.0
+ * @author Giant Mak
+ * @author Vicente Goncalves
+ *
+ * @version 2026.1.0
  */
 public class Creature
 {
@@ -131,6 +133,17 @@ public class Creature
         {
             health = DEAD_HEALTH;
         }
+    }
+
+    /**
+     * Performs an attack on a creature
+     *
+     * @param target other creature to be attacked
+     * @throws IOException if attack fails
+     */
+    public void doAttack(final Creature target) throws IOException
+    {
+        target.takeDamage(MIN_DAMAGE_AMOUNT);
     }
 
     /**

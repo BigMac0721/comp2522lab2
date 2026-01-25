@@ -5,7 +5,7 @@
  * @author Giant Mak
  * @author Brian Lau
  *
- * @version 1.0
+ * @version 2026.1.0
  */
 public class Date {
 
