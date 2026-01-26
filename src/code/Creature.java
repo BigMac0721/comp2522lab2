@@ -136,7 +136,7 @@ public class Creature
     }
 
     /**
-     * Performs an attack on a creature
+     * Performs an attack on a creature.
      *
      * @param target other creature to be attacked
      * @throws IOException if attack fails
@@ -147,7 +147,7 @@ public class Creature
     }
 
     /**
-     * Heal with the healAmount
+     * Heal with the healAmount.
      *
      * @param healAmount heal amount for the Creature
      * @throws HealingException if the heal amount is below MIN_HEAL_AMOUNT
